@@ -13,12 +13,12 @@ O cartão exibido no README é gerado pela automação do GitHub definida em `.g
 
 ## Token
 
-Por padrão, o workflow usa `GITHUB_TOKEN`. Se ele não puder ler algum repositório necessário para gerar os cartões, configure um fine-grained personal access token com acesso somente de leitura aos repositórios necessários.
+Por padrão, o job de geração usa `GITHUB_TOKEN` com permissão somente de leitura. Se ele não puder ler algum repositório necessário para gerar os cartões, configure `SUMMARY_GITHUB_TOKEN` como fine-grained personal access token com acesso somente de leitura aos repositórios necessários. O token configurado como secret também deve ser somente de leitura.
 
 Guarde o token em **Settings > Secrets and variables > Actions** com o nome `SUMMARY_GITHUB_TOKEN`. Nunca o coloque no README, no workflow ou em outro arquivo versionado.
 
 ## Verificação
 
-Em **Actions**, abra a execução mais recente de **GitHub Profile Summary Cards**. Se ela falhar, confira o log da etapa **Generate profile cards**, a validade do secret (se configurado) e as permissões de escrita do workflow, usadas para publicar os arquivos gerados.
+Em **Actions**, abra a execução mais recente de **GitHub Profile Summary Cards**. Se ela falhar, confira o job **Generate GitHub profile summary cards**, a validade do secret (se configurado) e o job **Publish generated profile summary cards**. A permissão `contents: write` existe apenas no job publicador; o artifact intermediário contém somente os cartões gerados e expira após um dia.
 
 Documentação do gerador: [github-profile-summary-cards](https://github.com/vn7n24fzkq/github-profile-summary-cards).

@@ -11,8 +11,7 @@ on:
   schedule:
     - cron: "20 3 * * *"
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: profile-summary-cards-main
@@ -22,10 +21,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     name: Generate GitHub profile summary cards
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned to an immutable commit
+        with:
+          persist-credentials: false
 
       - name: Generate profile cards
         uses: vn7n24fzkq/github-profile-summary-cards@09ba4dde3f9b05828cb99553561db3f4ff07703f # release branch, pinned to an immutable commit
@@ -90,6 +93,33 @@ jobs:
               destination.write_text(svg, encoding="utf-8")
           PY
 
+      - name: Upload generated profile cards
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-summary-cards
+          path: profile-summary-card-output
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    name: Publish generated profile summary cards
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned to an immutable commit
+
+      - name: Download generated profile cards
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: profile-summary-cards
+          path: profile-summary-card-output
+
+      - name: Commit and publish changed cards
+        shell: bash
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profile-summary-card-output
