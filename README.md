@@ -119,6 +119,8 @@ Sistemas distribuídos, produtos SaaS, infraestrutura própria e IA aplicada à 
 
 Estou aberta a conversar sobre arquitetura, engenharia de software e produtos digitais.
 
+**Direitos autorais:** os termos de reutilização dos textos e das ilustrações deste perfil estão em [LICENSE.md](LICENSE.md).
+
 - [LinkedIn](https://www.linkedin.com/in/suzanna-souza-software-engineer/)
 - [DevsForYou](https://devsforyou.com.br/)
 - Belo Horizonte, Minas Gerais, Brasil
