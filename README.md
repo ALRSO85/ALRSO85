@@ -115,21 +115,6 @@ Tenho aprofundado meus estudos em engenharia de IA, com foco em aplicações de 
 
 Sistemas distribuídos, produtos SaaS, infraestrutura própria e IA aplicada à engenharia de software.
 
-## GitHub
-
-Parte da minha atuação acontece em repositórios privados e ambientes corporativos. O cartão abaixo é gerado pela [automação do GitHub](.github/workflows/profile-summary-cards.yml) e mostra a atividade que o GitHub disponibiliza para este perfil.
-
-<div align="center">
-
-<picture>
-  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="./profile-summary-card-output/mobile/github_dark/0-profile-details.svg" />
-  <source media="(min-width: 481px) and (prefers-color-scheme: dark)" srcset="./profile-summary-card-output/github_dark/0-profile-details.svg" />
-  <source media="(min-width: 481px)" srcset="./profile-summary-card-output/github/0-profile-details.svg" />
-  <img src="./profile-summary-card-output/mobile/github/0-profile-details.svg" alt="Resumo de atividade no GitHub" />
-</picture>
-
-</div>
-
 ## Contato
 
 Estou aberta a conversar sobre arquitetura, engenharia de software e produtos digitais.
