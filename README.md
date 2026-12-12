@@ -33,7 +33,7 @@ Gestão e conciliação de horas, jornadas, equipes, férias, fechamentos, audit
 
 Quando o provedor processa uma escrita sem confirmar a resposta, reenviar pode duplicar o registro. No WorkTime, a chave idempotente é reservada antes do envio; se o resultado fica incerto, a tentativa recebe o estado `Unknown` e não é reenviada às cegas. As retentativas automáticas ficam limitadas a leituras transitórias (`GET` e `HEAD`).
 
-**Stack:** `C#` · `.NET 10` · `ASP.NET Core` · `EF Core` · `SQL Server` · **Integrações:** Businessmap/Kanbanize · Ahgora · **Operação:** Ubuntu Server · Cloudflare Tunnel · [Documentação técnica](https://github.com/ALRSO85/worktime-showcase).
+**Tecnologias:** `C#` · `.NET` · `ASP.NET Core` · `EF Core` · `SQL Server` · **Integrações:** Businessmap/Kanbanize · Ahgora · [Documentação técnica](https://github.com/ALRSO85/worktime-showcase).
 
 ---
 
@@ -45,9 +45,9 @@ Calendário público para descobrir eventos esportivos por modalidade, região e
 
 [Explorar o calendário público](https://sportsforyou.com.br/eventos/calendario/) · [Conhecer o produto](https://sportsforyou.com.br/)
 
-A separação permite implantar e monitorar o processamento em segundo plano de forma independente da aplicação web. No SportsForYou, o `Sport.Worker.JobCenter` roda como serviço .NET em contêiner próprio, com uma verificação de saúde independente.
+A separação permite executar e acompanhar o processamento em segundo plano de forma independente da aplicação web.
 
-**Stack:** `C#` · `.NET 10` · `ASP.NET Core` · `SQL Server` · `Docker` · **Operação:** Ubuntu Server · Cloudflare Tunnel · [Documentação técnica](https://github.com/ALRSO85/sportsforyou-showcase) · [Artigo sobre arquitetura modular](https://pt.linkedin.com/pulse/arquitetura-modular-aplicada-uma-plataforma-digital-para-souza-g8btf).
+**Tecnologias:** `C#` · `.NET` · `ASP.NET Core` · `SQL Server` · `Docker` · [Documentação técnica](https://github.com/ALRSO85/sportsforyou-showcase) · [Artigo sobre arquitetura modular](https://pt.linkedin.com/pulse/arquitetura-modular-aplicada-uma-plataforma-digital-para-souza-g8btf).
 
 ---
 
@@ -59,7 +59,7 @@ Plataforma de governança e execução de versões com aprovações, validaçõe
 
 Uma reversão precisa atualizar o ambiente remoto e o catálogo local. No ReleaseHub, a release é reservada como `Revertendo` antes da alteração remota; o catálogo só confirma a versão anterior como `Revertida` após a confirmação do ambiente. Falhas ficam explícitas e podem ser reconciliadas ou retomadas com uma nova operação idempotente.
 
-**Stack:** `.NET 10` · `ASP.NET Core` · `Docker` · `SQL Server` · **Operação:** Ubuntu Server · Cloudflare Tunnel · [Documentação técnica](https://github.com/ALRSO85/releasehub-showcase).
+**Tecnologias:** `.NET` · `ASP.NET Core` · `Docker` · `SQL Server` · [Documentação técnica](https://github.com/ALRSO85/releasehub-showcase).
 
 ## Experimento técnico
 
@@ -67,7 +67,7 @@ Uma reversão precisa atualizar o ambiente remoto e o catálogo local. No Releas
 
 API em C#/.NET para registrar créditos e débitos e consultar saldos atuais ou históricos.
 
-O experimento usa um livro-razão imutável (ledger), escritas idempotentes, padrão de caixa de saída transacional (outbox) e projeção de leitura assíncrona, com .NET 10, ASP.NET Core Minimal APIs, PostgreSQL, JWT e OpenTelemetry. [Explorar o código e a arquitetura](https://github.com/ALRSO85/Financial).
+O experimento demonstra um livro-razão imutável (ledger), escritas idempotentes, caixa de saída transacional (outbox) e projeção de leitura assíncrona. [Explorar o código e a arquitetura](https://github.com/ALRSO85/Financial).
 
 ## Outros produtos
 
@@ -75,13 +75,13 @@ O experimento usa um livro-razão imutável (ledger), escritas idempotentes, pad
 
 Plataforma para consulta regional de experiências de entrega.
 
-A demonstração usa dados sintéticos e está em modo de consulta; não representa cobertura real de entregas. Novos cadastros e relatos estão desativados. O projeto usa ASP.NET Core MVC, Ubuntu Server e Docker. [Abrir a demonstração](https://chegouinteiro.devforyou.com.br/) · [Ver a documentação técnica](https://github.com/ALRSO85/chegouinteiro-showcase).
+A demonstração usa dados sintéticos e está em modo de consulta; não representa cobertura real de entregas. Novos cadastros e relatos estão desativados. [Abrir a demonstração](https://chegouinteiro.devforyou.com.br/) · [Ver a documentação técnica](https://github.com/ALRSO85/chegouinteiro-showcase).
 
 ### [Doguinhos 220v](https://doguinhos220v.com.br/)
 
 Portal pet com artigos, eventos, vídeos e recomendações de produtos.
 
-O portal foi desenvolvido pela DevsForYou com PHP 8.5 e Bootstrap 5.3, e roda em Ubuntu Server com Apache. [Acessar o portal](https://doguinhos220v.com.br/) · [Ver a documentação técnica](https://github.com/ALRSO85/doguinhos-showcase).
+O portal foi desenvolvido pela DevsForYou com PHP e Bootstrap. [Acessar o portal](https://doguinhos220v.com.br/) · [Ver a documentação técnica](https://github.com/ALRSO85/doguinhos-showcase).
 
 ## Código aberto
 
@@ -104,12 +104,9 @@ Tenho aprofundado meus estudos em engenharia de IA, com foco em aplicações de 
 - **Engenharia de software:** `Modernização` `Integrações` `Desempenho` `Resiliência` `Observabilidade`
 - **Qualidade e testes:** análise estática com `SonarQube` e testes de carga com `Apache JMeter`
 
-## Segurança aplicada
+## Segurança e privacidade
 
-- **Doguinhos 220v:** senhas com bcrypt, proteção CSRF, sessões administrativas com cookies HttpOnly/SameSite, limitação de requisições e validação de arquivos enviados.
-- **WorkTime:** ações protegidas contra CSRF, cookies de autenticação HttpOnly e políticas configuráveis de expiração, SameSite e Secure, além de limitação de requisições.
-- **ReleaseHub:** validação de hashes SHA-256 e políticas configuráveis para exigir assinatura, proveniência e SBOM de artefatos.
-- **[FingerBridge](https://github.com/ALRSO85/fingerbridge):** [política de segurança e relato privado](https://github.com/ALRSO85/fingerbridge/blob/main/SECURITY.md); orientações para não armazenar imagens biométricas, não registrar modelos biométricos em logs e criptografar os modelos armazenados.
+Segurança de aplicações, proteção de dados e segurança da cadeia de fornecimento fazem parte dos temas em que atuo. No [FingerBridge](https://github.com/ALRSO85/fingerbridge), consulte a [política de segurança e relato privado](https://github.com/ALRSO85/fingerbridge/blob/main/SECURITY.md).
 
 ## Temas de interesse
 
